@@ -1,0 +1,9 @@
+<svg width="1442" height="312" viewBox="0 0 1442 312" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Branding">
+<g id="Wordmark">
+<path id="INSP" d="M40 39.9999V224C40 288 136 288 136 224V95.9999C136 31.9999 198 21.9999 232 67.9999L350 228C376 264 394 272 434 272H690C768 272 768 156 690 156H536C458 156 458 39.9999 536 39.9999H954C1044.66 39.9999 1044.66 176 954 176H892C854 176 832 198 832 236V272" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="O" d="M1210 40H1290C1362 40 1402 80 1402 156C1402 232 1362 272 1290 272H1210C1138 272 1108 232 1108 156C1108 80 1138 40 1210 40Z" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Spark" d="M1255 97C1266.8 144.2 1266.8 144.2 1314 156C1266.8 167.8 1266.8 167.8 1255 215C1243.2 167.8 1243.2 167.8 1196 156C1243.2 144.2 1243.2 144.2 1255 97Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</g>
+</svg>

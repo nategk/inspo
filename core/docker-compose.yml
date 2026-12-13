@@ -1,0 +1,33 @@
+# inspo-core: Karakeep as the capture/extensibility engine behind the inspo UI. Secrets live in ~/.config/inspo/core.env.
+name: inspo-core
+services:
+  web:
+    container_name: inspo-core
+    image: ghcr.io/karakeep-app/karakeep:release
+    restart: unless-stopped
+    env_file: [/home/nate/.config/inspo/core.env]
+    environment:
+      DATA_DIR: /data
+      MEILI_ADDR: http://meilisearch:7700
+      BROWSER_WEB_URL: http://chrome:9222
+      CRAWLER_VIDEO_DOWNLOAD: "true"
+      CRAWLER_VIDEO_DOWNLOAD_MAX_SIZE: "-1"      # default 50 MB cap removed
+      CRAWLER_VIDEO_DOWNLOAD_TIMEOUT_SEC: "900"
+      DISABLE_SIGNUPS: "false"
+    volumes: [/home/nate/inspo-media/core/data:/data]
+    ports: ["127.0.0.1:3399:3000"]
+    mem_limit: 700m
+  chrome:
+    container_name: inspo-core-chrome
+    image: zenika/alpine-chrome:124
+    restart: unless-stopped
+    command: [--no-sandbox, --disable-gpu, --disable-dev-shm-usage, --remote-debugging-address=0.0.0.0, --remote-debugging-port=9222, --hide-scrollbars]
+    mem_limit: 500m
+  meilisearch:
+    container_name: inspo-core-search
+    image: getmeili/meilisearch:v1.13
+    restart: unless-stopped
+    env_file: [/home/nate/.config/inspo/core.env]
+    environment: {MEILI_NO_ANALYTICS: "true"}
+    volumes: [/home/nate/inspo-media/core/meili:/meili_data]
+    mem_limit: 300m
